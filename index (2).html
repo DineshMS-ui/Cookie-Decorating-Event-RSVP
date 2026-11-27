@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Decorating RSVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, personal — a holiday invitation from a friend
+   IDEA: the printed invite card with an RSVP reply card tucked beside it
+   PICTURE: the host's own poster, framed like a card on a velvet table
+   COLOUR and TYPE: cream paper, burgundy ribbon, pine green, gold; Great Vibes script, Playfair, Lora
+   LAYOUT: poster beside the reply card on wide screens; poster, details, form stacked on phones */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4e8d8,#1c1211);
+  --paper:light-dark(#fffaf2,#2a1b19);
+  --ink:light-dark(#2d221c,#f3e7d6);
+  --soft:light-dark(#6b5a4c,#c9b7a3);
+  --wine:light-dark(#7d1626,#e7a1a9);
+  --wine-solid:#7d1626;
+  --pine:light-dark(#2f4a33,#a9c9a6);
+  --gold:light-dark(#b28a3e,#d7b26a);
+  --line:light-dark(#e3d2bb,#4a3330);
+  --err:light-dark(#a1121f,#ff9aa4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(16px,4vw,48px) max(4vw,16px) 48px;display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}.poster{position:sticky;top:24px}}
+.poster{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(60,10,15,.55);border:1px solid var(--line);background:var(--paper)}
+.poster img{display:block;width:100%;height:auto}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,36px)}
+.stack{display:grid;gap:20px}
+.kicker{font:500 13px/1.3 "Playfair Display",Georgia,serif;color:var(--pine);margin:0 0 2px}
+h1{font:400 clamp(44px,8vw,64px)/1.05 "Great Vibes",cursive;color:var(--wine);margin:0;text-wrap:balance}
+.tag{font:italic 500 18px/1.4 "Playfair Display",Georgia,serif;color:var(--pine);margin:8px 0 0}
+.facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.facts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.facts svg{width:22px;height:22px;color:var(--wine);margin-top:2px}
+.facts b{font:600 17px/1.35 "Playfair Display",Georgia,serif;display:block}
+.facts span{color:var(--soft);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--wine);text-decoration:none;font:500 15px Lora,Georgia,serif;background:transparent}
+.chip:hover{border-color:var(--gold)}
+.chip:focus-visible,.opt input:focus-visible+span,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font:600 26px/1.15 "Playfair Display",Georgia,serif;margin:0 0 4px;color:var(--ink)}
+.sub{margin:0 0 18px;color:var(--soft)}
+form{display:grid;gap:20px}
+label.f,fieldset{display:grid;gap:8px;border:0;margin:0;padding:0}
+legend,.lbl{font:600 15px/1.3 "Playfair Display",Georgia,serif;padding:0;margin-bottom:8px}
+.opt-note{font:400 13px Lora,serif;color:var(--soft)}
+input[type=text],textarea{width:100%;font:16px/1.4 Lora,Georgia,serif;color:var(--ink);background:light-dark(#fff,#1f1514);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:88px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:light-dark(#fff,#1f1514);font-size:15px}
+.opt input:checked+span{background:var(--wine-solid);border-color:var(--wine-solid);color:#fff8ef}
+.err{color:var(--err);font-size:14px;margin:0;min-height:0}
+.err:empty{display:none}
+.btn{appearance:none;border:0;border-radius:999px;min-height:52px;padding:0 28px;font:600 17px "Playfair Display",Georgia,serif;background:var(--wine-solid);color:#fff8ef;cursor:pointer;justify-self:start}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--wine);border:1px solid var(--line);min-height:44px;font-size:15px}
+.hide{display:none!important}
+.done h2{color:var(--wine)}
+.msg{white-space:pre-wrap;font:15px/1.55 Lora,Georgia,serif;background:light-dark(#fbf3e7,#1f1514);border:1px dashed var(--gold);border-radius:10px;padding:14px 16px;margin:14px 0;user-select:all}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ok{color:var(--pine);font-size:15px}
+.ribbon{margin:6px 0 0;text-align:center;font:400 30px/1.2 "Great Vibes",cursive;color:var(--wine)}
+@media(prefers-reduced-motion:no-preference){.done{animation:rise .45s ease-out}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <figure class="poster">
+    <img src="poster.jpg" width="900" height="1350" alt="Cookie Decorating Event poster: Saturday, December 5th at 2:00 PM, 13688 100 Ave. Sip, decorate, and get into the holiday spirit!">
+  </figure>
+
+  <div class="stack">
+    <section class="card" aria-labelledby="title">
+      <p class="kicker">You're invited to a</p>
+      <h1 id="title">Cookie Decorating Event</h1>
+      <p class="tag">Sip, decorate, and get into the holiday spirit!</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <div><b>Saturday, December 5</b><span>2026</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>2:00 PM</b></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1.5"/><path d="M2 7h20v3H2zM12 7v14M12 7c-2-4-6-4-6-1.5S10 7 12 7zM12 7c2-4 6-4 6-1.5S14 7 12 7z"/></svg>
+          <div><b>All supplies are provided!</b><span>Cookies, icing and everything you need to decorate. Just bring yourself.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div><b>13688 100 Ave</b><span>Surrey, BC</span></div></li>
+      </ul>
+      <div class="links">
+        <a class="chip" id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=13688%20100%20Ave%2C%20Surrey%2C%20BC">Open in Maps</a>
+        <a class="chip" id="calLink" href="#">Add to Google Calendar</a>
+      </div>
+    </section>
+
+    <section class="card" id="rsvp" aria-labelledby="rsvpTitle">
+      <div id="formWrap">
+        <h2 id="rsvpTitle">RSVP</h2>
+        <p class="sub">Let us know you're coming.</p>
+        <form id="f" novalidate>
+          <label class="f" for="name"><span class="lbl">Your name</span>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="First and last name">
+          </label>
+          <p class="err" id="nameErr" role="alert"></p>
+
+          <fieldset>
+            <legend>Will you join us?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="coming" value="I'll be there"><span>I'll be there</span></label>
+              <label class="opt"><input type="radio" name="coming" value="I'll be there for sure"><span>I'll be there for sure</span></label>
+            </div>
+          </fieldset>
+          <p class="err" id="comingErr" role="alert"></p>
+
+          <label class="f" for="diet"><span class="lbl">Any allergies or dietary needs? <span class="opt-note">(optional)</span></span>
+            <input type="text" id="diet" name="diet" placeholder="e.g. nut allergy, dairy-free">
+          </label>
+
+          <label class="f" for="note"><span class="lbl">A note for the host <span class="opt-note">(optional)</span></span>
+            <textarea id="note" name="note" placeholder="Anything you'd like to share"></textarea>
+          </label>
+
+          <button class="btn" type="submit">Send my RSVP</button>
+        </form>
+      </div>
+
+      <div id="done" class="done hide" aria-live="polite">
+        <h2 id="doneTitle">Almost done!</h2>
+        <p class="sub" id="doneSub">Copy your reply and send it to your host by text or message.</p>
+        <div id="copyFlow">
+          <div class="msg" id="msg"></div>
+          <div class="row">
+            <button class="btn" type="button" id="copyBtn">Copy my RSVP</button>
+            <button class="btn ghost" type="button" id="editBtn">Edit</button>
+            <span class="ok" id="copied" aria-live="polite"></span>
+          </div>
+        </div>
+        <div id="sentFlow" class="links hide">
+          <a class="chip" id="calLink2" href="#">Add to Google Calendar</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=13688%20100%20Ave%2C%20Surrey%2C%20BC">Open in Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="ribbon">Let's make sweet holiday memories together!</p>
+  </div>
+</main>
+
+<script>
+{
+  const FORM_ENDPOINT = "https://formsubmit.co/ajax/sathvika99@yahoo.com";
+  const EVENT = {
+    title: "Cookie Decorating Event",
+    when: "Saturday, December 5 at 2:00 PM",
+    address: "13688 100 Ave, Surrey, BC",
+    start: "20261205T140000", end: "20261205T140000", tz: "America/Vancouver"
+  };
+  const $ = id => document.getElementById(id);
+
+  const cal = new URL("https://calendar.google.com/calendar/render");
+  cal.searchParams.set("action", "TEMPLATE");
+  cal.searchParams.set("text", EVENT.title);
+  cal.searchParams.set("dates", EVENT.start + "/" + EVENT.end);
+  cal.searchParams.set("ctz", EVENT.tz);
+  cal.searchParams.set("location", EVENT.address);
+  cal.searchParams.set("details", "Sip, decorate, and get into the holiday spirit!");
+  $("calLink").href = cal.toString();
+  $("calLink2").href = cal.toString();
+
+  const form = $("f");
+  const KEY = "cookie-rsvp-draft";
+  const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || "";
+
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        name: $("name").value, coming: val("coming"),
+        diet: $("diet").value, note: $("note").value
+      }));
+    } catch (e) {}
+  };
+
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (d) {
+      $("name").value = d.name || "";
+      $("diet").value = d.diet || "";
+      $("note").value = d.note || "";
+      for (const n of ["coming"]) {
+        const el = d[n] && [...form.querySelectorAll(`[name="${n}"]`)].find(i => i.value === d[n]);
+        if (el) el.checked = true;
+      }
+    }
+  } catch (e) {}
+
+  form.addEventListener("input", e => {
+    if (e.target.id === "name" && e.target.value.trim()) $("nameErr").textContent = "";
+    if (e.target.name === "coming") $("comingErr").textContent = "";
+    save();
+  });
+
+  const buildMessage = () => {
+    const lines = [
+      `RSVP: ${EVENT.title}`,
+      EVENT.when,
+      "",
+      `Name: ${$("name").value.trim()}`,
+      `Coming: ${val("coming")}!`,
+      `Allergies or dietary needs: ${$("diet").value.trim() || "None"}`
+    ];
+    if ($("note").value.trim()) lines.push(`Note: ${$("note").value.trim()}`);
+    return lines.join("\n");
+  };
+
+  const showDone = sent => {
+    $("doneTitle").textContent = sent ? "You're all set, see you there!" : "Yay, see you there!";
+    $("doneSub").textContent = sent
+      ? `Your RSVP has been sent to the host. See you ${EVENT.when}!`
+      : "We couldn't send it automatically. Copy your reply and send it to your host by text or message.";
+    $("copyFlow").classList.toggle("hide", sent);
+    $("sentFlow").classList.toggle("hide", !sent);
+    $("msg").textContent = buildMessage();
+    $("copied").textContent = "";
+    $("formWrap").classList.add("hide");
+    $("done").classList.remove("hide");
+    $("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const sendBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    let ok = true;
+    if (!$("name").value.trim()) { $("nameErr").textContent = "Please add your name."; ok = false; }
+    if (!val("coming")) { $("comingErr").textContent = "Please pick one."; ok = false; }
+    if (!ok) { ($("name").value.trim() ? form.querySelector('[name="coming"]') : $("name")).focus(); return; }
+    if (!FORM_ENDPOINT) { showDone(false); return; }
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending...";
+    let sent = false;
+    try {
+      const name = $("name").value.trim();
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Accept": "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          _subject: `New RSVP: ${EVENT.title} - ${name}`,
+          _template: "table",
+          Name: name,
+          Coming: val("coming"),
+          "Allergies or dietary needs": $("diet").value.trim() || "None",
+          Note: $("note").value.trim() || "-"
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      sent = res.ok && String(data.success) === "true";
+    } catch (err) { sent = false; }
+    sendBtn.disabled = false;
+    sendBtn.textContent = "Send my RSVP";
+    showDone(sent);
+  });
+
+  $("copyBtn").addEventListener("click", async () => {
+    const text = $("msg").textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      $("copied").textContent = "Copied! Now paste it in a message to your host.";
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents($("msg"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      $("copied").textContent = "Your reply is selected. Copy it and send it to your host.";
+    }
+  });
+
+  $("editBtn").addEventListener("click", () => {
+    $("done").classList.add("hide");
+    $("formWrap").classList.remove("hide");
+    $("name").focus();
+  });
+}
+</script>
+</body>
+</html>
